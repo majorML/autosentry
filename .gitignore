@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+traces/audit_trail.jsonl
+traces/audit_trail.sig.jsonl
+traces/agent_key.bin
+traces/agent_did.json
+traces/verification_bundle.json
+traces/killswitch_trips.jsonl
+.killswitch
+*.egg-info/
+dist/
+build/
+.env
