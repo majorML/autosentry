@@ -1,0 +1,9 @@
+{
+  "did": "did:key:z62f1dd66ce65a210fcf48b2bddbaf0fc64c641a19e8ac5a88553d4570d8224ae",
+  "public_key_hex": "62f1dd66ce65a210fcf48b2bddbaf0fc64c641a19e8ac5a88553d4570d8224ae",
+  "crypto_backend": "cryptography",
+  "trail_file": "C:\\Users\\USER\\autosentry\\traces\\audit_trail.jsonl",
+  "sig_file": "C:\\Users\\USER\\autosentry\\traces\\audit_trail.sig.jsonl",
+  "total_entries": 5,
+  "exported_at": "2026-11-22T02:43:15.913310+00:00"
+}
