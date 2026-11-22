@@ -1,0 +1,6 @@
+# Core
+pathlib
+# Optional (for Ed25519 signatures — falls back to HMAC if missing)
+cryptography>=41.0.0
+# Or alternatively:
+# PyNaCl>=1.5.0
