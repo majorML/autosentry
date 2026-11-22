@@ -1,0 +1,12 @@
+{"event": "KILL_SWITCH_TRIPPED", "reason": "test emergency stop", "source": "file:C:\\Users\\USER\\AppData\\Local\\Temp\\pytest-of-USER\\pytest-0\\test_sentinel_file_trips_switc0\\.killswitch", "timestamp": "2026-11-22T02:30:12.746053+00:00", "pid": 11096}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "cost overrun detected", "source": "file:C:\\Users\\USER\\AppData\\Local\\Temp\\pytest-of-USER\\pytest-0\\test_sentinel_with_reason0\\.killswitch", "timestamp": "2026-11-22T02:30:12.795673+00:00", "pid": 11096}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "test trip", "source": "test", "timestamp": "2026-11-22T02:30:12.806142+00:00", "pid": 11096}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "test", "source": "test", "timestamp": "2026-11-22T02:30:12.817810+00:00", "pid": 11096}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "first", "source": "test", "timestamp": "2026-11-22T02:30:12.823715+00:00", "pid": 11096}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "callback test", "source": "test", "timestamp": "2026-11-22T02:30:12.832907+00:00", "pid": 11096}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "test emergency stop", "source": "file:C:\\Users\\USER\\AppData\\Local\\Temp\\pytest-of-USER\\pytest-1\\test_sentinel_file_trips_switc0\\.killswitch", "timestamp": "2026-11-22T02:34:19.274717+00:00", "pid": 15176}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "cost overrun detected", "source": "file:C:\\Users\\USER\\AppData\\Local\\Temp\\pytest-of-USER\\pytest-1\\test_sentinel_with_reason0\\.killswitch", "timestamp": "2026-11-22T02:34:19.366074+00:00", "pid": 15176}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "test trip", "source": "test", "timestamp": "2026-11-22T02:34:19.381106+00:00", "pid": 15176}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "test", "source": "test", "timestamp": "2026-11-22T02:34:19.389994+00:00", "pid": 15176}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "first", "source": "test", "timestamp": "2026-11-22T02:34:19.395861+00:00", "pid": 15176}
+{"event": "KILL_SWITCH_TRIPPED", "reason": "callback test", "source": "test", "timestamp": "2026-11-22T02:34:19.404499+00:00", "pid": 15176}
