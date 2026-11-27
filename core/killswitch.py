@@ -217,16 +217,18 @@ class WebhookKillServer(threading.Thread):
         super().__init__(daemon=True, name="killswitch-webhook")
         self.port = port
         self.server: Optional[HTTPServer] = None
-
-    def run(self):
         try:
             self.server = HTTPServer(("127.0.0.1", self.port), _KillHandler)
             self.server.timeout = 0.5
-            while not _KILL_EVENT.is_set():
-                self.server.handle_request()
         except OSError as e:
-            print(f"[killswitch] Webhook server failed to start on port {self.port}: {e}",
+            print(f"[killswitch] Webhook server failed to bind on port {self.port}: {e}",
                   file=sys.stderr)
+
+    def run(self):
+        if not self.server:
+            return
+        while not _KILL_EVENT.is_set():
+            self.server.handle_request()
 
     def shutdown(self):
         if self.server:
