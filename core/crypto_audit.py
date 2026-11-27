@@ -151,26 +151,22 @@ class AuditTrail:
 
     def init_keys(self, persist: bool = True) -> str:
         """
-        Generate or load Ed25519 keypair. Returns the DID string.
-        
-        The DID format: did:key:z<base58-encoded-public-key>
+        Generate a fresh Ed25519 keypair for this session and start a matching
+        audit trail. Returns the DID string.
         """
         key_file = self.trace_dir / "agent_key.bin"
 
-        if key_file.exists() and persist:
-            # Load existing key
-            self._sk = key_file.read_bytes()[:32]
-            self._pk = key_file.read_bytes()[32:64]
-            # Re-derive objects
-            self._sk, self._pk, self._sk_obj, self._pk_obj = _generate_keypair()
-            # Actually, overwrite with fresh for the new session
-            # but keep the same identity if we want persistence
-        
-        # Generate fresh keypair
+        # Generate fresh session keypair so key + trail always match 1-to-1
         self._sk, self._pk, self._sk_obj, self._pk_obj = _generate_keypair()
 
         if persist:
             key_file.write_bytes(self._sk + self._pk)
+
+        # Reset trail files for the new keypair so every entry verifies against DID
+        for f in (self.trail_file, self.sig_file):
+            if f.exists():
+                f.unlink()
+        self._seq = 0
 
         # Create DID
         self._did = f"did:key:z{self._pk.hex()}"
@@ -184,14 +180,6 @@ class AuditTrail:
             "purpose": "AutoSentry audit trail signing",
         }
         self.did_file.write_text(json.dumps(did_info, indent=2), encoding="utf-8")
-
-        # Load existing sequence number
-        if self.trail_file.exists():
-            try:
-                lines = self.trail_file.read_text(encoding="utf-8").strip().split("\n")
-                self._seq = len(lines)
-            except Exception:
-                self._seq = 0
 
         print(f"[audit] DID: {self._did}")
         print(f"[audit] Crypto backend: {_CRYPTO_BACKEND}")
