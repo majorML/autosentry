@@ -24,6 +24,7 @@ from core.killswitch import assert_alive, heartbeat, is_tripped
 from core import guardrails
 from core.circuit_breaker import CircuitBreaker, CircuitBreakerConfig
 from core.crypto_audit import AuditTrail
+from core.sanitizer import sanitize_untrusted
 
 
 @dataclass
@@ -182,8 +183,23 @@ class SentryAgent:
 
     def _analyze_and_act(self, diff: str, commit: str) -> None:
         """Analyze a diff and take action if issues are found."""
+        # Code-level hostile input / prompt-injection check before analysis
+        scan = sanitize_untrusted(diff, source=f"git_diff:{commit[:8]}")
+        if not scan.safe:
+            self._issues_found += 1
+            self._audit_action(
+                "hostile_input_blocked",
+                commit[:8],
+                {"rule": scan.matched_rule},
+                {"reason": scan.reason},
+                0,
+                "blocked",
+            )
+            print(f"  🛑 Blocked hostile input in diff {commit[:8]}: {scan.reason}")
+            return
+
         # Simple static analysis of the diff
-        issues = self._static_analysis(diff)
+        issues = self._static_analysis(scan.cleaned_text)
         
         for issue in issues:
             self._issues_found += 1
