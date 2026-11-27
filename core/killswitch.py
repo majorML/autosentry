@@ -78,7 +78,7 @@ def trip(reason: str = "manual", source: str = "unknown") -> None:
         "pid": os.getpid(),
     }
     print(f"\n{'='*60}", file=sys.stderr)
-    print(f"  🛑 KILL SWITCH TRIPPED — {reason}", file=sys.stderr)
+    print(f"  [KILL] KILL SWITCH TRIPPED — {reason}", file=sys.stderr)
     print(f"  Source: {source} | Time: {_TRIP_TIME}", file=sys.stderr)
     print(f"{'='*60}\n", file=sys.stderr)
 
@@ -330,9 +330,9 @@ def start_all(
     _webhook_server.start()
     _watchdog.start()
 
-    print(f"[killswitch] ✅ File sentinel watching: {sentinel_path}", file=sys.stderr)
-    print(f"[killswitch] ✅ Webhook endpoint: http://127.0.0.1:{webhook_port}/kill", file=sys.stderr)
-    print(f"[killswitch] ✅ Dead-man watchdog: {watchdog_timeout}s timeout", file=sys.stderr)
+    print(f"[killswitch] File sentinel watching: {sentinel_path}", file=sys.stderr)
+    print(f"[killswitch] Webhook endpoint: http://127.0.0.1:{webhook_port}/kill", file=sys.stderr)
+    print(f"[killswitch] Dead-man watchdog: {watchdog_timeout}s timeout", file=sys.stderr)
 
     return {
         "file_watcher": _file_watcher,

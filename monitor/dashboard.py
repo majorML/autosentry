@@ -72,9 +72,9 @@ class Dashboard:
         if not data:
             return
 
-        # Status icons
-        kill_icon = "🔴 TRIPPED" if data.get("kill_switch_tripped") else "🟢 Armed"
-        cb_icon = "⚡ OPEN" if data.get("circuit_breaker", {}).get("is_open") else "🟢 Closed"
+        # Status indicators
+        kill_icon = "TRIPPED" if data.get("kill_switch_tripped") else "Armed"
+        cb_icon = "OPEN" if data.get("circuit_breaker", {}).get("is_open") else "Closed"
         
         cb = data.get("circuit_breaker", {})
         actions_used = cb.get("total_actions", 0)
@@ -92,7 +92,7 @@ class Dashboard:
         lines = [
             "",
             f"  ┌─────────────────────────────────────────────────────────────┐",
-            f"  │  🛡️  AutoSentry Monitor                                    │",
+            f"  │  AutoSentry Monitor                                         │",
             f"  ├─────────────────────────────────────────────────────────────┤",
             f"  │  Kill Switch: {kill_icon:<20}  Circuit: {cb_icon:<15} │",
             f"  │  Step:        {data.get('step', 0):<20}  Elapsed: {elapsed:.0f}s          │",
@@ -104,7 +104,7 @@ class Dashboard:
         ]
 
         for a in actions[-5:]:
-            icon = "✅" if a["status"] == "success" else "❌" if a["status"] == "failed" else "⏸️"
+            icon = "[OK]" if a["status"] == "success" else "[FAIL]" if a["status"] == "failed" else "[SKIP]"
             line = f"  │  {icon} {a['time']} {a['action']:<18} {a['target']:<22} │"
             lines.append(line)
 
@@ -125,5 +125,5 @@ class Dashboard:
         """Create a text progress bar."""
         filled = int(width * pct / 100)
         bar = "█" * filled + "░" * (width - filled)
-        color_indicator = "🟢" if pct < 70 else "🟡" if pct < 90 else "🔴"
-        return f"{color_indicator}[{bar}] {pct:>3}%"
+        level = "OK" if pct < 70 else "WARN" if pct < 90 else "HIGH"
+        return f"[{bar}] {pct:>3}% ({level})"

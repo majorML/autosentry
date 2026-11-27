@@ -74,7 +74,7 @@ def main():
         sys.exit(1)
 
     print(f"\n{'='*60}")
-    print(f"  🛡️  AutoSentry v0.1.0")
+    print(f"  AutoSentry v0.1.0")
     print(f"  Autonomous Developer Workflow Agent")
     print(f"{'='*60}")
     print(f"  Repo:     {repo_path}")
@@ -143,10 +143,10 @@ def main():
     print("\n[main] Verifying audit trail...")
     verification = audit.verify_trail()
     if verification.get("valid"):
-        print(f"[main] ✅ Audit trail verified: {verification['total_entries']} entries, "
+        print(f"[main] [OK] Audit trail verified: {verification['total_entries']} entries, "
               f"all signatures valid ({audit.get_summary()['crypto_backend']})")
     else:
-        print(f"[main] ⚠️  Audit verification issues: {verification.get('errors', [])}")
+        print(f"[main] [WARN] Audit verification issues: {verification.get('errors', [])}")
 
     return summary
 

@@ -82,7 +82,7 @@ class CircuitBreaker:
         """Mark the start of a session."""
         self.state.session_start = time.monotonic()
         self.state.is_open = False
-        print(f"[circuit-breaker] ✅ Armed — max {self.config.max_actions_per_session} actions, "
+        print(f"[circuit-breaker] Armed — max {self.config.max_actions_per_session} actions, "
               f"{self.config.max_session_seconds}s timeout, "
               f"{self.config.max_tokens_per_session} token budget")
 
@@ -186,7 +186,7 @@ class CircuitBreaker:
         """Open the circuit (halt the agent)."""
         self.state.is_open = True
         self.state.break_reason = reason
-        print(f"\n[circuit-breaker] ⚡ CIRCUIT OPEN: {reason}")
+        print(f"\n[circuit-breaker] CIRCUIT OPEN: {reason}")
 
         if trip_kill:
             from core.killswitch import trip

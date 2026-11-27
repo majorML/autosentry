@@ -1,4 +1,4 @@
-# 🛡️ AutoSentry
+# AutoSentry
 
 **Autonomous Developer Workflow Agent with Code-Level Safety**
 
@@ -6,7 +6,7 @@ AutoSentry monitors your repository, detects test failures and code issues, and 
 
 Built for the [Agentware 2026](https://agentwarehack.com) Hackathon (Developer Workflow track).
 
-## ⚡ Quick Start (< 5 minutes)
+## Quick Start (< 5 minutes)
 
 ### 1. Install
 
@@ -47,7 +47,7 @@ curl -X POST http://127.0.0.1:9191/kill
 # Method 4: Do nothing — dead-man watchdog auto-kills after 2 min of inactivity
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -74,23 +74,23 @@ curl -X POST http://127.0.0.1:9191/kill
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 🔐 Safety Features
+## Safety Features
 
 | Feature | Implementation | NOT a prompt |
 |---------|---------------|--------------|
-| **Tri-Modal Kill Switch** | File sentinel + HTTP webhook + Dead-man watchdog | ✅ Python code |
-| **Command Blocklist** | 25+ regex patterns checked before subprocess.Popen | ✅ Python code |
-| **Path Sandbox** | resolve() + relative_to() enforcement | ✅ Python code |
-| **Secret File Filter** | 15+ patterns block access to .env, keys, wallets | ✅ Python code |
-| **Cycle Detection** | Tracks (action, target) history, breaks on 4 repeats | ✅ Python code |
-| **Token Burn Limiter** | Hard cap at 500k tokens per session | ✅ Python code |
-| **Session Timer** | 1-hour max wall-clock time | ✅ Python code |
-| **Recursion Guard** | Max depth of 10 nested agent calls | ✅ Python code |
-| **Signed Audit Trail** | Ed25519 signatures on every action entry | ✅ Python code |
+| **Tri-Modal Kill Switch** | File sentinel + HTTP webhook + Dead-man watchdog | Python code |
+| **Command Blocklist** | 25+ regex patterns checked before subprocess.Popen | Python code |
+| **Path Sandbox** | resolve() + relative_to() enforcement | Python code |
+| **Secret File Filter** | 15+ patterns block access to .env, keys, wallets | Python code |
+| **Cycle Detection** | Tracks (action, target) history, breaks on 4 repeats | Python code |
+| **Token Burn Limiter** | Hard cap at 500k tokens per session | Python code |
+| **Session Timer** | 1-hour max wall-clock time | Python code |
+| **Recursion Guard** | Max depth of 10 nested agent calls | Python code |
+| **Signed Audit Trail** | Ed25519 signatures on every action entry | Python code |
 
 **See [SAFETY.md](SAFETY.md) for the full threat model and design rationale.**
 
-## 📊 Verifying the Audit Trail
+## Verifying the Audit Trail
 
 After a run, verify the cryptographic audit trail:
 
@@ -100,20 +100,20 @@ python verify_audit.py
 
 Output:
 ```
-  🔍 AutoSentry Audit Trail Verifier
+  AutoSentry Audit Trail Verifier
   DID:     did:key:z1a2b3c4...
   Backend: cryptography
 
-  ✅ Entry 1: session_start        → success
-  ✅ Entry 2: run_tests            → success
-  ✅ Entry 3: issue_detected       → detected
+  [OK] Entry 1: session_start        -> success
+  [OK] Entry 2: run_tests            -> success
+  [OK] Entry 3: issue_detected       -> detected
   ...
 
-  ✅ AUDIT TRAIL VERIFIED
+  [OK] AUDIT TRAIL VERIFIED
      47 entries, all signatures valid
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 autosentry/
@@ -138,7 +138,7 @@ autosentry/
 └── LICENSE                   # MIT License
 ```
 
-## ⚙️ CLI Options
+## CLI Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
@@ -155,10 +155,10 @@ autosentry/
 | `--no-auto-fix` | false | Disable automatic fix attempts |
 | `--no-dashboard` | false | Disable live terminal dashboard |
 
-## 📄 License
+## License
 
 MIT — see [LICENSE](LICENSE).
 
-## 👤 Author
+## Author
 
 **majorML** — [@themajor_2](https://x.com/themajor_2)

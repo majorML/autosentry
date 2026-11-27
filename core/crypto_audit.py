@@ -193,9 +193,9 @@ class AuditTrail:
             except Exception:
                 self._seq = 0
 
-        print(f"[audit] ✅ DID: {self._did}")
-        print(f"[audit] ✅ Crypto backend: {_CRYPTO_BACKEND}")
-        print(f"[audit] ✅ Trail file: {self.trail_file}")
+        print(f"[audit] DID: {self._did}")
+        print(f"[audit] Crypto backend: {_CRYPTO_BACKEND}")
+        print(f"[audit] Trail file: {self.trail_file}")
         return self._did
 
     def record(self, action: str, target: str, inputs: dict,

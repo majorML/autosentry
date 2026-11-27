@@ -1,4 +1,4 @@
-# 🛡️ AutoSentry Safety Model
+# AutoSentry Safety Model
 
 > **AutoSentry's safety architecture is defense-in-depth: multiple independent mechanisms, each implemented in code (not prompts), any one of which can halt the agent.**
 
@@ -89,10 +89,10 @@ python verify_audit.py
 ```
 
 This zero-dependency verifier checks:
-1. ✅ All signatures are valid (Ed25519 or HMAC-SHA256 fallback)
-2. ✅ Sequence numbers are contiguous (no gaps → no deletions)
-3. ✅ Timestamps are monotonically increasing (no reordering)
-4. ✅ DID identity matches
+1. All signatures are valid (Ed25519 or HMAC-SHA256 fallback)
+2. Sequence numbers are contiguous (no gaps -> no deletions)
+3. Timestamps are monotonically increasing (no reordering)
+4. DID identity matches
 
 ## Circuit Breaker Thresholds
 

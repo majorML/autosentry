@@ -71,7 +71,7 @@ class SentryAgent:
         did = self.audit.init_keys()
 
         print(f"\n{'='*60}")
-        print(f"  🛡️  AutoSentry v0.1.0 — Agent Started")
+        print(f"  [AutoSentry] v0.1.0 — Agent Started")
         print(f"  Repo:    {self.repo_path}")
         print(f"  DID:     {did}")
         print(f"  Tests:   {self.config.test_command}")
@@ -122,7 +122,7 @@ class SentryAgent:
         
         summary = self._get_summary()
         print(f"\n{'='*60}")
-        print(f"  📊 Session Summary")
+        print(f"  Session Summary")
         print(f"  Steps:        {self._step}")
         print(f"  Issues Found: {self._issues_found}")
         print(f"  Issues Fixed: {self._issues_fixed}")
@@ -136,7 +136,7 @@ class SentryAgent:
         # 1. Check for new commits
         current_commit = self._get_head_commit()
         if current_commit != self._last_commit:
-            print(f"  📝 New commit detected: {current_commit[:8]}")
+            print(f"  [commit] New commit detected: {current_commit[:8]}")
             self._audit_action("new_commit", current_commit,
                               {"previous": self._last_commit},
                               {"current": current_commit}, 0, "detected")
@@ -175,11 +175,11 @@ class SentryAgent:
 
         if result["returncode"] != 0:
             self._issues_found += 1
-            print(f"  ❌ Tests failed (exit {result['returncode']})")
+            print(f"  [FAIL] Tests failed (exit {result['returncode']})")
             if self.config.auto_fix:
                 self._attempt_fix("test_failure", result)
         else:
-            print(f"  ✅ Tests passing")
+            print(f"  [OK] Tests passing")
 
     def _analyze_and_act(self, diff: str, commit: str) -> None:
         """Analyze a diff and take action if issues are found."""
@@ -195,7 +195,7 @@ class SentryAgent:
                 0,
                 "blocked",
             )
-            print(f"  🛑 Blocked hostile input in diff {commit[:8]}: {scan.reason}")
+            print(f"  [BLOCKED] Hostile input in diff {commit[:8]}: {scan.reason}")
             return
 
         # Simple static analysis of the diff
@@ -207,11 +207,11 @@ class SentryAgent:
                               {"type": issue["type"], "line": issue.get("line")},
                               {"description": issue["description"]},
                               0, "detected")
-            print(f"  ⚠️  {issue['type']}: {issue['description']} in {issue['file']}")
+            print(f"  [WARN] {issue['type']}: {issue['description']} in {issue['file']}")
 
     def _attempt_fix(self, failure_type: str, result: dict) -> None:
         """Attempt to fix a detected issue (placeholder for LLM integration)."""
-        print(f"  🔧 Auto-fix attempt for: {failure_type}")
+        print(f"  [fix] Auto-fix attempt for: {failure_type}")
         
         self._audit_action("fix_attempt", failure_type,
                           {"failure_output": result.get("stderr", "")[:300]},

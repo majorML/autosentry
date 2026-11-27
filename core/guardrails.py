@@ -135,8 +135,8 @@ def init(sandbox_root: str, max_violations: int = MAX_VIOLATIONS,
         max_violations=max_violations,
         allow_network=allow_network,
     )
-    print(f"[guardrails] ✅ Sandbox root: {root}")
-    print(f"[guardrails] ✅ Max violations before kill: {max_violations}")
+    print(f"[guardrails] Sandbox root: {root}")
+    print(f"[guardrails] Max violations before kill: {max_violations}")
     return _state
 
 

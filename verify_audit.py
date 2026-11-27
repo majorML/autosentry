@@ -65,7 +65,7 @@ def verify(trace_dir: str = "traces") -> dict:
     pk_bytes = bytes.fromhex(pk_hex)
 
     print(f"\n{'='*60}")
-    print(f"  🔍 AutoSentry Audit Trail Verifier")
+    print(f"  AutoSentry Audit Trail Verifier")
     print(f"{'='*60}")
     print(f"  DID:     {did_info['did']}")
     print(f"  Backend: {crypto_backend}")
@@ -141,17 +141,17 @@ def verify(trace_dir: str = "traces") -> dict:
 
             if is_valid:
                 result["valid_signatures"] += 1
-                print(f"  ✅ Entry {entry_num}: {entry.get('action', '?'):<20} "
-                      f"→ {entry.get('status', '?')}")
+                print(f"  [OK] Entry {entry_num}: {entry.get('action', '?'):<20} "
+                      f"-> {entry.get('status', '?')}")
             else:
                 result["invalid_signatures"] += 1
                 result["errors"].append(f"Entry {entry_num}: Invalid signature")
-                print(f"  ❌ Entry {entry_num}: INVALID SIGNATURE")
+                print(f"  [FAIL] Entry {entry_num}: INVALID SIGNATURE")
 
         except Exception as e:
             result["invalid_signatures"] += 1
             result["errors"].append(f"Entry {entry_num}: Verification error: {e}")
-            print(f"  ❌ Entry {entry_num}: Error: {e}")
+            print(f"  [FAIL] Entry {entry_num}: Error: {e}")
 
     # Final verdict
     result["valid"] = (
@@ -163,10 +163,10 @@ def verify(trace_dir: str = "traces") -> dict:
 
     print(f"\n{'='*60}")
     if result["valid"]:
-        print(f"  ✅ AUDIT TRAIL VERIFIED")
+        print(f"  [OK] AUDIT TRAIL VERIFIED")
         print(f"     {result['total_entries']} entries, all signatures valid")
     else:
-        print(f"  ❌ AUDIT TRAIL VERIFICATION FAILED")
+        print(f"  [FAIL] AUDIT TRAIL VERIFICATION FAILED")
         for err in result["errors"]:
             print(f"     • {err}")
     print(f"{'='*60}\n")

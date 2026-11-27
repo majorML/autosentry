@@ -1,0 +1,7 @@
+{
+  "did": "did:key:z9cee9ed02202e9a622f1108fc01723c24086d17590367955ae1472848159f0d1",
+  "public_key_hex": "9cee9ed02202e9a622f1108fc01723c24086d17590367955ae1472848159f0d1",
+  "crypto_backend": "cryptography",
+  "created_at": "2026-11-27T19:04:08.568276+00:00",
+  "purpose": "AutoSentry audit trail signing"
+}
